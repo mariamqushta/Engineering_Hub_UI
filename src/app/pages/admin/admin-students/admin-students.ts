@@ -171,6 +171,64 @@ export class AdminStudents implements OnInit {
   return 'unknown';
 }
 
+
+
+
+getEnumText(value: string | number, type: 'bookingType' | 'approvalStatus' | 'sessionStatus' | 'bookingSource'): string {
+  const text = String(value).toLowerCase();
+
+  const mappings: Record<string, Record<string, string>> = {
+    bookingType: {
+      '0': 'Track Only',
+      '1': 'Track with Interactive',
+      '2': 'Track with Interactive and Workshop',
+      '3': 'Track with Interactive, Workshop and Coaching',
+      'trackonly': 'Track Only',
+      'trackwithinteractive': 'Track with Interactive',
+      'trackwithinteractiveandworkshop': 'Track with Interactive and Workshop',
+      'trackwithcoaching': 'Track with Coaching'
+    },
+
+    approvalStatus: {
+      '0': 'Pending',
+      '1': 'Approved',
+      '2': 'Rejected',
+      'pending': 'Pending',
+      'approved': 'Approved',
+      'rejected': 'Rejected'
+    },
+
+    sessionStatus: {
+      '0': 'Scheduled',
+      '1': 'Ongoing',
+      '2': 'Finished',
+      '3': 'Cancelled',
+      '4': 'Active',
+      '5': 'Completed',
+      '6': 'Missed',
+      'scheduled': 'Scheduled',
+      'ongoing': 'Ongoing',
+      'finished': 'Finished',
+      'cancelled': 'Cancelled',
+      'active': 'Active',
+      'completed': 'Completed',
+      'missed': 'Missed'
+    },
+
+    bookingSource: {
+      '0': 'Individual',
+      '1': 'Track Booking',
+      'individual': 'Individual',
+      'trackbooking': 'Track Booking'
+    }
+  };
+
+  return mappings[type][text] ?? String(value);
+}
+
+
+
+
   toggleDetails(studentId: string): void {
     this.expandedStudentId =
       this.expandedStudentId === studentId ? null : studentId;
