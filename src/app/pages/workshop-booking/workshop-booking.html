@@ -1,221 +1,330 @@
-<div class="mt-6 space-y-4">
 
-  <!-- Selected workshop details -->
-  <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+<div class="mt-6 space-y-6">
+
+  <!-- Selected Workshop Details -->
+  <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
 
     @if (selectedWorkshop; as workshop) {
-      <div class="flex flex-wrap items-start justify-between gap-4">
 
-        <div class="min-w-0 flex-1">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-lg">🛠️</span>
+      <div class="flex flex-col gap-3">
 
-            <h2 class="text-base font-semibold text-[#182f57]">
-              {{ workshop.title }}
-            </h2>
+        <!-- Workshop Title and Booking Status -->
+        <div class="flex items-start gap-3">
+
+          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cyan-50 text-2xl">
+            🛠️
           </div>
 
-          <p class="mt-1 text-sm text-slate-500">
-            {{ workshop.description || languageService.translate('noDescriptionProvided') }}
-          </p>
-        </div>
+          <div class="min-w-0 flex-1">
+            <h2 class="text-xl font-bold text-[#182f57]">
+              {{ workshop.title }}
+            </h2>
 
-        <div class="flex flex-wrap gap-2">
+            <p class="mt-1 text-sm text-slate-500">
+              {{ workshop.description || languageService.translate('noDescriptionProvided') }}
+            </p>
+          </div>
+
           @if (hasBooking(workshop)) {
-            <span class="rounded-lg bg-amber-50 px-4 py-2.5 text-sm font-semibold text-amber-800">
-              {{ bookingStatuses[workshop.id] === 'Pending'
-                ? languageService.translate('awaitingApproval')
-                : languageService.translate('alreadyBooked') }}
+            <span
+              class="shrink-0 rounded-full px-3 py-1 text-xs font-semibold"
+              [ngClass]="{
+                'bg-amber-100 text-amber-800':
+                  bookingStatuses[workshop.id] === 'Pending',
+                'bg-green-100 text-green-800':
+                  bookingStatuses[workshop.id] !== 'Pending'
+              }">
+              {{
+                bookingStatuses[workshop.id] === 'Pending'
+                  ? languageService.translate('awaitingApproval')
+                  : languageService.translate('alreadyBooked')
+              }}
             </span>
-          } @else {
-            <button
-              type="button"
-              (click)="bookWorkshop(workshop)"
-              [disabled]="bookingInProgress || !isWorkshopBookable(workshop)"
-              class="rounded-lg bg-[#29456E] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#182f57] disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              @if (bookingInProgress) {
-                {{ languageService.translate('sendingRequest') }}
-              } @else if ((workshop.availableCapacity ?? workshop.capacity) <= 0) {
-                {{ languageService.translate('fullyBooked') }}
-              } @else if (workshop.status === 2 || workshop.status === 3) {
-                {{ languageService.translate('notAvailable') }}
-              } @else {
-                {{ languageService.translate('bookWorkshop') }}
-              }
-            </button>
           }
+
         </div>
+
+        <!-- Workshop Information -->
+        <div class="grid grid-cols-1 gap-3 border-t border-slate-100 pt-4 sm:grid-cols-2">
+
+          <div class="rounded-xl bg-slate-50 p-3">
+            <p class="text-xs font-medium uppercase tracking-wide text-slate-500">
+              {{ languageService.translate('date') }}
+            </p>
+            <p class="mt-1 font-semibold text-slate-800">
+              {{ workshop.date | date:'EEEE, MMMM d, y' }}
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 p-3">
+            <p class="text-xs font-medium uppercase tracking-wide text-slate-500">
+              {{ languageService.translate('time') }}
+            </p>
+            <p class="mt-1 font-semibold text-slate-800">
+              {{ workshop.startTime | time12 }} - {{ workshop.endTime | time12 }}
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 p-3">
+            <p class="text-xs font-medium uppercase tracking-wide text-slate-500">
+              {{ languageService.translate('place') }}
+            </p>
+            <p class="mt-1 font-semibold text-slate-800">
+              {{ workshop.place }}
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 p-3">
+            <p class="text-xs font-medium uppercase tracking-wide text-slate-500">
+              {{ languageService.translate('capacity') }}
+            </p>
+            <p class="mt-1 font-semibold text-slate-800">
+              {{ workshop.availableCapacity ?? workshop.capacity }}
+              / {{ workshop.capacity }}
+              {{ languageService.translate('placesAvailable') }}
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 p-3">
+            <p class="text-xs font-medium uppercase tracking-wide text-slate-500">
+              {{ languageService.translate('price') }}
+            </p>
+            <p class="mt-1 font-semibold text-slate-800">
+              {{ workshop.price }}
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Booking Actions -->
+        @if (hasBooking(workshop)) {
+
+          <p class="text-sm text-slate-600">
+            {{ languageService.translate('alreadyBooked') }}
+          </p>
+
+        } @else {
+
+          <button
+            type="button"
+            (click)="bookWorkshop(workshop)"
+            [disabled]="bookingInProgress || !isWorkshopBookable(workshop)"
+            class="w-full rounded-xl bg-[#182f57] px-5 py-3 font-semibold text-white transition hover:bg-[#29456E] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto">
+            {{
+              bookingInProgress
+                ? languageService.translate('sendingRequest')
+                : (workshop.availableCapacity ?? workshop.capacity) <= 0
+                  ? languageService.translate('fullyBooked')
+                  : (workshop.status === 2 || workshop.status === 3)
+                    ? languageService.translate('notAvailable')
+                    : languageService.translate('bookWorkshop')
+            }}
+          </button>
+
+        }
+
+        <!-- Booking Messages -->
+        @if (bookingMessage) {
+          <p class="rounded-xl bg-green-50 px-4 py-3 text-sm text-green-700">
+            {{ bookingMessage }}
+          </p>
+        }
+
+        @if (bookingError) {
+          <p class="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
+            {{ bookingError }}
+          </p>
+        }
+
       </div>
-
-      <div class="mt-4 grid grid-cols-1 gap-3 border-t border-slate-100 pt-4 sm:grid-cols-2 lg:grid-cols-3">
-
-        <p class="text-sm text-slate-600">
-          <span class="font-medium text-slate-800">
-            {{ languageService.translate('date') }}:
-          </span>
-          {{ workshop.date | date:'mediumDate' }}
-        </p>
-
-        <p class="text-sm text-slate-600">
-          <span class="font-medium text-slate-800">
-            {{ languageService.translate('time') }}:
-          </span>
-          {{ workshop.startTime | time12 }} – {{ workshop.endTime | time12 }}
-        </p>
-
-        <p class="text-sm text-slate-600">
-          <span class="font-medium text-slate-800">
-            {{ languageService.translate('place') }}:
-          </span>
-          {{ workshop.place }}
-        </p>
-
-        <p class="text-sm text-slate-600">
-          <span class="font-medium text-slate-800">
-            {{ languageService.translate('capacity') }}:
-          </span>
-          {{ workshop.availableCapacity ?? workshop.capacity }}
-          / {{ workshop.capacity }}
-          {{ languageService.translate('placesAvailable') }}
-        </p>
-
-        <p class="text-sm text-slate-600">
-          <span class="font-medium text-slate-800">
-            {{ languageService.translate('price') }}:
-          </span>
-          {{ workshop.price }}
-        </p>
-
-      </div>
-
-      <p *ngIf="bookingMessage" class="mt-3 text-sm text-green-700" role="status">
-        {{ bookingMessage }}
-      </p>
-
-      <p *ngIf="bookingError" class="mt-3 text-sm text-red-600" role="alert">
-        {{ bookingError }}
-      </p>
 
     } @else {
-      <div class="py-5 text-center">
-        <p class="text-sm text-slate-500">
+
+      <!-- No Workshop Selected -->
+      <div class="py-6 text-center">
+        <div class="text-3xl">📅</div>
+
+        <h2 class="mt-3 text-lg font-semibold text-[#182f57]">
+          {{ languageService.translate('selectWorkshopFromCalendar') }}
+        </h2>
+
+        <p class="mt-1 text-sm text-slate-500">
           {{ languageService.translate('selectWorkshopFromCalendar') }}
         </p>
       </div>
+
     }
 
   </section>
 
-  <!-- Calendar -->
-  <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+  <!-- Workshops Calendar -->
+  <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
 
-    <div class="mb-4 flex items-center justify-between gap-2">
+    <!-- Calendar Header -->
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
 
-      <button
-        type="button"
-        (click)="previousMonth()"
-        [attr.aria-label]="languageService.translate('previousMonth')"
-        class="rounded-lg px-3 py-2 text-lg font-bold text-[#182f57] transition hover:bg-cyan-50"
-      >
-        &#8592;
-      </button>
+      <div>
+        <h2 class="text-xl font-bold text-[#182f57] sm:text-2xl">
+          {{ languageService.translate('workshops') }}
+        </h2>
 
-      <h2 class="text-base font-bold text-[#182f57]">
-        {{ monthNames[currentMonth] }} {{ currentYear }}
-      </h2>
+        <p class="mt-1 text-sm text-slate-500">
+          {{ languageService.translate('viewWorkshopSchedulesBookings') }}
+        </p>
+      </div>
 
-      <button
-        type="button"
-        (click)="nextMonth()"
-        [attr.aria-label]="languageService.translate('nextMonth')"
-        class="rounded-lg px-3 py-2 text-lg font-bold text-[#182f57] transition hover:bg-cyan-50"
-      >
-        &#8594;
-      </button>
+      <div class="flex items-center gap-2">
+
+        <button
+          type="button"
+          (click)="previousMonth()"
+          [attr.aria-label]="languageService.translate('previousMonth')"
+          class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-lg text-[#182f57] transition hover:bg-slate-50">
+          ‹
+        </button>
+
+        <h3 class="min-w-36 text-center text-base font-bold text-[#182f57] sm:min-w-44 sm:text-lg">
+          {{ monthNames[currentMonth] }} {{ currentYear }}
+        </h3>
+
+        <button
+          type="button"
+          (click)="nextMonth()"
+          [attr.aria-label]="languageService.translate('nextMonth')"
+          class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-lg text-[#182f57] transition hover:bg-slate-50">
+          ›
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Calendar Legend -->
+    <div class="mb-5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-600">
+
+      <div class="flex items-center gap-2">
+        <span class="h-3 w-3 rounded-sm bg-cyan-100 ring-1 ring-cyan-300"></span>
+        {{ languageService.translate('workshopAvailable') }}
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span class="h-3 w-3 rounded-sm bg-[#182f57]"></span>
+        {{ languageService.translate('selectedWorkshop') }}
+      </div>
 
     </div>
 
-    <div class="mb-2 grid grid-cols-7 gap-1 text-center text-xs font-semibold text-slate-500">
+    <!-- Calendar Weekdays -->
+    <div class="grid grid-cols-7 gap-1 sm:gap-2">
+
       @for (day of weekDays; track day) {
-        <div class="py-2">{{ languageService.translate(day) }}</div>
+        <div class="py-3 text-center text-xs font-bold text-slate-500 sm:text-sm">
+          {{ languageService.translate(day) }}
+        </div>
       }
+
     </div>
 
-    <div class="grid grid-cols-7 gap-1">
+    <!-- Calendar Days -->
+    <div class="grid grid-cols-7 gap-1 sm:gap-2">
 
       @for (day of calendarDays; track $index) {
 
         @if (day === null) {
-          <div class="min-h-14 rounded-lg sm:min-h-24"></div>
-        } @else {
-          <div
-            class="relative min-h-14 min-w-0 rounded-lg border p-1 sm:min-h-24 sm:p-2"
-            [ngClass]="{
-              'border-[#49DCEB] bg-cyan-50': isSelectedDate(day),
-              'border-slate-100 bg-white': !isSelectedDate(day)
-            }"
-          >
 
+          <div class="min-h-20 rounded-lg bg-slate-50/50 sm:min-h-28"></div>
+
+        } @else {
+
+          <div
+            class="relative min-h-20 min-w-0 rounded-lg border p-1 transition sm:min-h-32 sm:p-2"
+            [ngClass]="{
+              'border-[#182f57] bg-blue-50':
+                isSelectedDate(day),
+              'border-slate-100 bg-white':
+                !isSelectedDate(day) && !hasWorkshopOnDate(day),
+              'border-cyan-200 bg-cyan-50/40':
+                !isSelectedDate(day) && hasWorkshopOnDate(day)
+            }">
+
+            <!-- Date Number -->
             <button
               type="button"
               (click)="selectDate(day)"
               [disabled]="!hasWorkshopOnDate(day)"
               [attr.aria-label]="monthNames[currentMonth] + ' ' + day"
-              class="absolute start-1 top-1 z-10 flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold transition disabled:cursor-default sm:start-2 sm:top-2"
+              class="absolute start-1 top-1 z-10 flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold transition disabled:cursor-default sm:start-2 sm:top-2 sm:h-8 sm:w-8 sm:text-sm"
               [ngClass]="{
-                'bg-[#182f57] text-white': isSelectedDate(day),
-                'text-[#2499a8] hover:bg-cyan-100': hasWorkshopOnDate(day) && !isSelectedDate(day),
-                'text-slate-300': !hasWorkshopOnDate(day)
-              }"
-            >
+                'bg-[#182f57] text-white':
+                  isSelectedDate(day),
+                'text-slate-700 hover:bg-slate-100':
+                  !isSelectedDate(day) && !hasWorkshopOnDate(day),
+                'bg-cyan-100 text-cyan-900 hover:bg-cyan-200':
+                  !isSelectedDate(day) && hasWorkshopOnDate(day)
+              }">
               {{ day }}
             </button>
 
-            <!-- Each workshop has its own selection control -->
-            <div class="space-y-1 pt-7 sm:pt-8">
+            <!-- Workshops on This Date -->
+            <div class="space-y-1 pt-7 sm:pt-9">
+
               @for (workshop of workshopsOnDate(day); track workshop.id) {
+
                 <button
                   type="button"
                   (click)="selectWorkshop(workshop)"
                   [attr.aria-pressed]="isSelectedWorkshop(workshop)"
-                  [title]="workshop.title + ' — ' + (workshop.startTime | time12)"
-                  class="block w-full min-w-0 rounded px-1 py-1 text-left text-[10px] leading-tight transition sm:text-xs"
+                  class="block w-full min-w-0 rounded-md border-l-2 px-1 py-1 text-left text-[10px] leading-tight transition sm:px-2 sm:py-1.5 sm:text-xs"
                   [ngClass]="{
-                    'bg-[#29456E] text-white': isSelectedWorkshop(workshop),
-                    'bg-cyan-50 text-[#182f57] hover:bg-cyan-100': !isSelectedWorkshop(workshop)
+                    'border-[#182f57] bg-[#182f57] text-white':
+                      isSelectedWorkshop(workshop),
+                    'border-cyan-500 bg-cyan-100 text-cyan-950 hover:bg-cyan-200':
+                      !isSelectedWorkshop(workshop)
                   }"
-                >
+                  [title]="workshop.title + ' · ' + (workshop.startTime | time12)">
+
                   <span class="block truncate font-semibold">
                     {{ workshop.title }}
                   </span>
 
-                  <span class="block truncate opacity-80">
+                  <span class="mt-0.5 block truncate">
                     {{ workshop.startTime | time12 }}
                   </span>
+
                 </button>
+
               }
+
             </div>
 
           </div>
+
         }
 
       }
 
     </div>
 
-    <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500">
-      <span class="flex items-center gap-2">
-        <span class="h-2 w-2 rounded-full bg-[#2499a8]"></span>
-        {{ languageService.translate('workshopAvailable') }}
-      </span>
+    <!-- Empty Calendar Message -->
+    @if (workshops.length === 0) {
 
-      <span class="flex items-center gap-2">
-        <span class="h-2 w-2 rounded-full bg-[#29456E]"></span>
-        {{ languageService.translate('selectedWorkshop') }}
-      </span>
+      <div class="mt-5 rounded-xl border border-dashed border-slate-300 px-4 py-8 text-center">
+        <p class="font-medium text-slate-700">
+          {{ languageService.translate('noWorkshopsAvailable') }}
+        </p>
+      </div>
+
+    }
+
+    <!-- Selected Date Workshops -->
+    <div class="mt-6 border-t border-slate-100 pt-5">
+      <h3 class="mb-3 font-semibold text-[#182f57]">
+        {{ languageService.translate('workshopsFor') }}
+        {{ monthNames[currentMonth] }}
+        {{ selectedDay || '' }}
+      </h3>
     </div>
 
+    <!-- Loading Existing Bookings -->
     <p *ngIf="loadingBookings" class="mt-3 text-xs text-slate-500">
       {{ languageService.translate('loadingExistingBookings') }}
     </p>
