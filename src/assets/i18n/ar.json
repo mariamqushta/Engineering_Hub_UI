@@ -10,6 +10,8 @@
   "openProfile": "فتح الملف الشخصي",
   "profile": "الملف الشخصي",
   "language": "English",
+  "openMenu": "فتح قائمة التنقل",
+  "closeMenu": "إغلاق قائمة التنقل",
   "adminVerifyingAccess": "جارٍ التحقق من صلاحيات المسؤول...",
   "tryAgain": "حاول مرة أخرى",
   "goToLogin": "الانتقال إلى تسجيل الدخول",

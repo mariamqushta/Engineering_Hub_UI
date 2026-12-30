@@ -17,6 +17,7 @@
 
 .topbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
@@ -96,8 +97,15 @@
 }
 
 @media (max-width: 768px) {
+  .admin-layout {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
   .main-content {
-    padding: 20px 16px;
+    position: relative;
+    z-index: 1;
+    padding: 72px 16px 20px;
   }
 
   .topbar {
@@ -110,6 +118,16 @@
 
   .profile-info {
     display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    padding: 16px 12px;
+  }
+
+  .page-heading h1 {
+    font-size: 21px;
   }
 }
 

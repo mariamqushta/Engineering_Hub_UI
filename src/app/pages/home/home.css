@@ -1,0 +1,32 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.home-page {
+  width: min(100%, 1440px);
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.home-search {
+  width: min(100%, 52rem);
+  margin: 0 auto;
+  border-radius: 0.75rem;
+}
+
+.home-track-grid {
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.home-track-grid > * {
+  min-width: 0;
+  width: 100%;
+  max-width: 24rem;
+}
+
+@media (max-width: 639px) {
+  .home-page {
+    padding: 1rem;
+  }
+}

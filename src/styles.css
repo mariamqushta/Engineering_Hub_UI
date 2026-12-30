@@ -1,8 +1,28 @@
 /* You can add global styles to this file, and also import other style files */
 @import "tailwindcss";
 
-body{
+html {
+  min-width: 320px;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
   background-color: #0b224b !important;
+}
+
+img,
+video,
+canvas,
+iframe {
+  max-width: 100%;
+}
+
+input,
+select,
+textarea {
+  max-width: 100%;
 }
 
 :host {
@@ -324,39 +344,45 @@ body{
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .instructor-layout {
-    flex-direction: column;
+    flex-direction: row;
+    align-items: flex-start;
   }
 
-  .sidebar {
-    width: 100%;
-    padding: 16px;
+  .instructor-layout .sidebar {
+    height: 100vh;
+    height: 100dvh;
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    width: 0;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    box-shadow: none;
+    transition: width 0.2s ease;
   }
 
-  .brand {
-    padding-bottom: 16px;
-  }
-
-  .sidebar-menu {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
-    margin-top: 16px;
+  .instructor-layout .sidebar.mobile-menu-expanded {
+    width: min(280px, 85vw);
+    padding: 16px 8px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: #102448;
+    box-shadow: 8px 0 20px rgb(0 0 0 / 20%);
   }
 
   .menu-item {
-    gap: 8px;
-    padding: 11px 8px;
-    font-size: 12px;
-  }
-
-  .sidebar-footer {
-    margin-top: 18px;
+    gap: 10px;
+    padding: 11px 10px;
+    font-size: 13px;
   }
 
   .main-content {
-    padding: 18px 14px;
+    padding: 72px 14px 18px;
   }
 
   .topbar {
@@ -377,5 +403,11 @@ body{
 
   .welcome-section h2 {
     font-size: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .brand {
+    padding-bottom: 16px;
   }
 }

@@ -9,11 +9,17 @@ import { LanguageService } from '../../../core/services/language.service';
   styleUrl: './admin-sidebar.css'
 })
 export class AdminSidebar {
+  isMobileMenuExpanded = false;
+
   constructor(
     private authService: AuthService,
     private router: Router,
    public languageService: LanguageService,
   ) {}
+
+  closeMobileMenu(): void {
+    this.isMobileMenuExpanded = false;
+  }
 
   logout(): void {
     this.authService.logout().subscribe({

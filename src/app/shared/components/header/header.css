@@ -1,0 +1,90 @@
+:host {
+  display: block;
+}
+
+.site-header {
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.brand-area {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.brand-area h2 {
+  overflow-wrap: anywhere;
+}
+
+.primary-nav {
+  min-width: 0;
+  list-style: none;
+}
+
+.primary-nav li {
+  flex: 0 0 auto;
+}
+
+.header-actions,
+.auth-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-actions {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .site-header {
+    gap: 0.75rem;
+  }
+
+  .primary-nav {
+    order: 3;
+    flex: 1 0 100%;
+    justify-content: flex-start;
+    margin: 0;
+    padding: 0.25rem 0.125rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+
+  .header-actions {
+    gap: 0.75rem;
+  }
+
+  .auth-actions {
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header {
+    padding: 0.75rem;
+  }
+
+  .brand-area {
+    margin: 0;
+  }
+
+  .brand-area h2 {
+    font-size: 0.9rem;
+  }
+
+  .header-actions {
+    flex: 1 0 100%;
+    justify-content: space-between;
+    margin-left: 0;
+  }
+
+  .auth-actions {
+    gap: 0.5rem;
+  }
+
+  .header-actions > button:first-child {
+    padding: 0.4rem 0.55rem;
+  }
+}

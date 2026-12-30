@@ -1,6 +1,6 @@
 
-<nav class="w-full bg-[#182f57] p-3 flex items-center text-amber-50">
-  <div class="flex mx-2 items-center">
+<nav class="site-header w-full bg-[#182f57] p-3 flex items-center text-amber-50">
+  <div class="brand-area flex mx-2 items-center">
     <div
       class="rounded-2xl text-amber-300 bg-[#24416c] border-2 border-[#49DCEB] p-2 px-4 mx-2 text-center"
     >
@@ -10,7 +10,7 @@
   </div>
 
 
-<ul class="flex m-auto items-center gap-6">
+<ul class="primary-nav flex m-auto items-center gap-6">
   <li>
 
     <a
@@ -60,7 +60,7 @@
   }
 </ul>
 
-  <div class="ml-auto flex items-center gap-6">
+  <div class="header-actions ml-auto flex items-center gap-6">
 
     <button
   type="button"
@@ -70,6 +70,7 @@
 >
   {{ languageService.translate('language') }}
 </button>
+    <div class="auth-actions">
     @if (isLoggedIn) {
       <button
         (click)="logout()"
@@ -86,7 +87,7 @@
         {{ languageService.translate('register') }}
       </a>
     }
-
+    </div>
 
     <button
       type="button"

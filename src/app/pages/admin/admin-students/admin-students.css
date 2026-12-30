@@ -1,0 +1,71 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+  .student-table {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .student-table thead {
+    display: none;
+  }
+
+  .student-table tbody {
+    display: block;
+  }
+
+  .student-table .student-row {
+    display: block;
+    margin: 0.75rem;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.875rem;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgb(15 23 42 / 8%);
+  }
+
+  .student-table .student-data {
+    display: grid;
+    grid-template-columns: minmax(6.5rem, 32%) minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: start;
+    width: 100%;
+    padding: 0.875rem;
+    border-bottom: 1px solid #f1f5f9;
+    overflow-wrap: anywhere;
+  }
+
+  .student-table .student-data:last-child {
+    border-bottom: 0;
+  }
+
+  .student-table .student-data::before {
+    content: attr(data-label);
+    color: #64748b;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .student-table .student-row > td:first-child {
+    display: block;
+  }
+
+  .student-table .student-row > td:first-child::before {
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  .student-table .student-row > td[colspan] {
+    display: block;
+    padding: 1rem;
+  }
+
+  .student-table .student-row > td[colspan]::before {
+    content: none;
+  }
+}
