@@ -1,21 +1,33 @@
-<aside class="sidebar">
-  <a class="brand" routerLink="/admin/dashboard">
-    <span class="brand-icon">EH</span>
+<aside class="sidebar" [class.mobile-menu-expanded]="isMobileMenuExpanded">
+  <div class="sidebar-header">
+    <a class="brand" routerLink="/admin/dashboard" (click)="closeMobileMenu()">
+      <span class="brand-icon">EH</span>
 
-    <span class="brand-text">
-      <strong>{{ languageService.translate('engineeringHub') }}</strong>
-      <small>{{ languageService.translate('adminPanel') }}</small>
-    </span>
-  </a>
+      <span class="brand-text">
+        <strong>{{ languageService.translate('engineeringHub') }}</strong>
+        <small>{{ languageService.translate('adminPanel') }}</small>
+      </span>
+    </a>
     <button
-  type="button"
-  (click)="languageService.toggleLanguage()"
-  class="rounded-lg border border-[#49DCEB] px-3 py-2 text-white hover:text-[#49DCEB]"
-  [attr.aria-label]="languageService.translate('language')"
->
-  {{ languageService.translate('language') }}
-</button>
-  <nav class="navigation" aria-label="Admin navigation">
+      type="button"
+      class="menu-toggle"
+      (click)="isMobileMenuExpanded = !isMobileMenuExpanded"
+      [attr.aria-expanded]="isMobileMenuExpanded"
+      aria-controls="admin-sidebar-navigation"
+      [attr.aria-label]="languageService.translate(isMobileMenuExpanded ? 'closeMenu' : 'openMenu')"
+    >
+      <span aria-hidden="true">{{ isMobileMenuExpanded ? '×' : '☰' }}</span>
+    </button>
+  </div>
+  <button
+    type="button"
+    (click)="languageService.toggleLanguage()"
+    class="language-toggle rounded-lg border border-[#49DCEB] px-3 py-2 text-white hover:text-[#49DCEB]"
+    [attr.aria-label]="languageService.translate('language')"
+  >
+    {{ languageService.translate('language') }}
+  </button>
+  <nav id="admin-sidebar-navigation" class="navigation" aria-label="Admin navigation" (click)="closeMobileMenu()">
     <p class="section-label">
       {{ languageService.translate('workspace') }}
     </p>
@@ -124,7 +136,7 @@
 
   </nav>
 
-  <div class="sidebar-bottom">
+  <div class="sidebar-bottom" (click)="closeMobileMenu()">
     <a
       routerLink="/admin/profile"
       routerLinkActive="active"

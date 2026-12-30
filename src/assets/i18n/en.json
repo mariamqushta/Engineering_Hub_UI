@@ -9,6 +9,8 @@
   "openProfile": "Open profile",
   "profile": "Profile",
   "language": "العربية",
+  "openMenu": "Open navigation menu",
+  "closeMenu": "Close navigation menu",
   "adminVerifyingAccess": "Verifying administrator access...",
   "tryAgain": "Try again",
   "goToLogin": "Go to login",

@@ -1,24 +1,36 @@
 
 <!-- Sidebar -->
-<aside class="sidebar">
+<aside class="sidebar" [class.mobile-menu-expanded]="isMobileMenuExpanded">
 
-  <div class="brand">
-    <div class="brand-logo">E</div>
+  <div class="sidebar-header">
+    <div class="brand">
+      <div class="brand-logo">E</div>
 
-    <div>
-      <h2>{{ languageService.translate('engineeringHub') }}</h2>
-      <p>{{ languageService.translate('instructorPortal') }}</p>
+      <div>
+        <h2>{{ languageService.translate('engineeringHub') }}</h2>
+        <p>{{ languageService.translate('instructorPortal') }}</p>
+      </div>
     </div>
-  </div>
     <button
-  type="button"
-  (click)="languageService.toggleLanguage()"
-  class="rounded-lg border border-[#49DCEB] px-3 py-2 text-white hover:text-[#49DCEB]"
-  [attr.aria-label]="languageService.translate('language')"
->
-  {{ languageService.translate('language') }}
-</button>
-  <nav class="sidebar-menu">
+      type="button"
+      class="menu-toggle"
+      (click)="isMobileMenuExpanded = !isMobileMenuExpanded"
+      [attr.aria-expanded]="isMobileMenuExpanded"
+      aria-controls="instructor-sidebar-navigation"
+      [attr.aria-label]="languageService.translate(isMobileMenuExpanded ? 'closeMenu' : 'openMenu')"
+    >
+      <span aria-hidden="true">{{ isMobileMenuExpanded ? '×' : '☰' }}</span>
+    </button>
+  </div>
+  <button
+    type="button"
+    (click)="languageService.toggleLanguage()"
+    class="language-toggle rounded-lg border border-[#49DCEB] px-3 py-2 text-white hover:text-[#49DCEB]"
+    [attr.aria-label]="languageService.translate('language')"
+  >
+    {{ languageService.translate('language') }}
+  </button>
+  <nav id="instructor-sidebar-navigation" class="sidebar-menu">
     @for (item of menuItems; track item.name) {
       <button
         type="button"

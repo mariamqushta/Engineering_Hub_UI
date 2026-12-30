@@ -13,6 +13,8 @@ import { LanguageService } from '../../../core/services/language.service';
   styleUrl: './instructor-sidebar.css',
 })
 export class InstructorSidebar {
+  isMobileMenuExpanded = false;
+
   menuItems = [
     { name: 'dashboard', icon: '⌂', route: 'dashboard' },
     { name: 'myTracks', icon: '▤', route: 'tracks' },
@@ -36,6 +38,7 @@ export class InstructorSidebar {
 
   logout(): void {
     if (this.logoutSubscription) return;
+    this.isMobileMenuExpanded = false;
 
     this.logoutSubscription = this.authService.logout().subscribe({
       next: () => {
@@ -52,6 +55,7 @@ export class InstructorSidebar {
   }
 
   selectPage(route: string): void {
+    this.isMobileMenuExpanded = false;
     this.router.navigate(['/instructor', route]);
   }
 }

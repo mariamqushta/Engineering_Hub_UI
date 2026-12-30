@@ -1,0 +1,129 @@
+:host {
+  display: block;
+  flex-shrink: 0;
+}
+
+.sidebar-header {
+  display: contents;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  :host {
+    display: block;
+    width: 0;
+    flex: 0 0 0;
+  }
+
+  .sidebar-header {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 42px;
+  }
+
+  .sidebar .brand {
+    min-width: 0;
+    justify-content: flex-start;
+    padding: 0;
+    border: 0;
+  }
+
+  .sidebar .brand > div:last-child {
+    display: none;
+  }
+
+  .sidebar.mobile-menu-expanded .brand > div:last-child {
+    display: block;
+  }
+
+  .sidebar .brand h2 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .menu-toggle {
+    position: fixed;
+    top: 12px;
+    inset-inline-start: 12px;
+    z-index: 1001;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border: 2px solid #ffffff;
+    border-radius: 9px;
+    background: #49dceb;
+    color: #102448;
+    font-size: 24px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 35%);
+  }
+
+  .menu-toggle:focus-visible {
+    outline: 3px solid #fcd34d;
+    outline-offset: 3px;
+  }
+
+  .sidebar.mobile-menu-expanded .menu-toggle {
+    position: absolute;
+    top: 16px;
+    inset-inline-start: auto;
+    inset-inline-end: 8px;
+  }
+
+  .sidebar:not(.mobile-menu-expanded) .brand,
+  .sidebar:not(.mobile-menu-expanded) .language-toggle,
+  .sidebar:not(.mobile-menu-expanded) .sidebar-menu,
+  .sidebar:not(.mobile-menu-expanded) .sidebar-footer {
+    display: none;
+  }
+
+  .language-toggle {
+    display: none;
+  }
+
+  .sidebar.mobile-menu-expanded .language-toggle {
+    display: block;
+    align-self: flex-start;
+    margin-top: 12px;
+  }
+
+  .sidebar.mobile-menu-expanded .sidebar-menu {
+    display: flex;
+    margin-top: 12px;
+  }
+
+  .menu-item {
+    justify-content: flex-start;
+    padding: 11px 10px;
+  }
+
+  .menu-item > span:last-child {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .sidebar.mobile-menu-expanded .menu-item > span:last-child {
+    position: static;
+    opacity: 1;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+
+  .sidebar.mobile-menu-expanded .sidebar-footer {
+    display: flex;
+    margin-top: auto;
+  }
+}
