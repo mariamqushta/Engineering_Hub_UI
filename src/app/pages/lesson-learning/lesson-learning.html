@@ -144,15 +144,22 @@
           </div>
 
           <!-- Video -->
-          <video
-            *ngIf="content.lessonTypeName === 'Video' && content.contentUrl"
-            controls
-            class="w-full rounded-lg bg-black">
-            <source
-              [src]="getContentUrl(content.contentUrl)"
-              [type]="content.contentType || 'video/mp4'">
-            {{ languageService.translate('browserDoesNotSupportVideo') }}
-          </video>
+
+<!-- Video -->
+<video
+  *ngIf="content.lessonTypeName === 'Video' && content.contentUrl"
+  controls
+  preload="metadata"
+  playsinline
+  class="w-full rounded-lg bg-black">
+
+  <source
+    [src]="getContentUrl(content.contentUrl)"
+    [type]="content.contentType || 'video/mp4'">
+
+  {{ languageService.translate('browserDoesNotSupportVideo') }}
+</video>
+
 
           <!-- PDF -->
           <iframe
